@@ -1,10 +1,8 @@
 const express = require("express");
-
+const Elder = require("./modules/elders/elder.model")
 const app = express();
 
 app.use(express.json());
-
-const elders = [];
 
 // Home route
 app.get("/", (req, res) => {
@@ -12,90 +10,114 @@ app.get("/", (req, res) => {
 });
 
 // Create Elder
-app.post("/api/elders", (req, res) => {
-  const newElder = {
-    id: elders.length + 1,
-    name: req.body.name,
-    age: req.body.age,
-  };
+app.post("/api/elders", async (req, res) => {
+  try {
+    const newElder = await Elder.create({
+      name: req.body.name,
+      age: req.body.age
+    })
+    res.status(201).json({
+      message: "elder create sucessfully",
+      data: newElder
+    })
 
-  elders.push(newElder);
 
-  res.status(201).json({
-    message: "Elder created successfully",
-    data: newElder,
-  });
-});
-
-// Get All Elders
-app.get("/api/elders", (req, res) => {
-  res.status(200).json({
-    message: "Elders fetched successfully",
-    data: elders,
-  });
-});
-
-// Get One Elder
-app.get("/api/elders/:id", (req, res) => {
-  const elderID = Number(req.params.id)
-  const elder = elders.find((e) => e.id === elderID)
-
-  if (!elder) {
-    return res.status(404).json({
-      message: 'elder not found'
+  } catch (error) {
+    res.status(500).json({
+      message: "failed to create elder",
+      error: error.message
     })
   }
 
-  res.status(200).json({
-    message: 'elder found',
-    data: elder
-  })
 })
 
+// Get All Elders
+app.get("/api/elders", async (req, res) => {
+  try {
+    const elders = await Elder.find();
+
+    res.status(200).json({
+      message: "Elders fetched successfully",
+      data: elders,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to fetch elders",
+      error: error.message,
+    });
+  }
+});
+
+// Get One Elder
+app.get("/api/elders/:id", async (req, res) => {
+  try {
+    const elder = await Elder.findById(req.params.id);
+
+    if (!elder) {
+      return res.status(404).json({
+        message: "Elder not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "Elder fetched successfully",
+      data: elder,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to fetch elder",
+      error: error.message,
+    });
+  }
+});
 
 
 // update the elder
-app.patch("/api/elders/:id", (req, res) => {
-  console.log(req.body.name)
-  const elderID = Number(req.params.id)
-  const elder = elders.find((e) => e.id === elderID)
-  if (!elder) {
-    return res.status(404).json({ message: "elder not found" })
+app.patch("/api/elders/:id", async (req, res) => {
+  try {
+    const elder = await Elder.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      {
+        new: true, //new: true means:Return the updated document instead of the old document. because if we did not add new:true then elder hold the old updated value but db change the updated value
+        runValidators: true //runValidators: true means:Apply our Mongoose schema validation during the update.Remember our schema:
+        // age: {
+        //   type: Number,
+        //   required: true,
+        //   min: 0
+        // }
+      }
+    )
+    if (!elder) { return res.status(404).json({ message: "elder not found" }) }
+    res.status(200).json({ message: "elder update succesfully" })
+  } catch (error) {
+    res.status(500).json({ message: "failed to update elder", error: error.message })
   }
-
-  if (req.body.name !== undefined) {
-    elder.name = req.body.name
-  }
-
-  if (req.body.age !== undefined) {
-    elder.age = req.body.age
-  }
-
-  res.status(200).json({
-    message: "elder updated sucessfully",
-    data: elder
-  })
 })
 
 
 //delete the elder
 
-app.delete("/api/elders/:id", (req, res) => {
-const id = Number(req.params.id)
-const index = elders.findIndex((e)=>e.id === id)
-console.log(`this is ${index}`)
+app.delete("/api/elders/:id", async (req, res) => {
+  try {
+    const elder = await Elder.findByIdAndDelete(req.params.id);
 
-if(index === -1){
-  return res.status(404).json({"message":"not valid"})
-}
+    if (!elder) {
+      return res.status(404).json({
+        message: "Elder not found",
+      });
+    }
 
-const deletedElder = elders.splice(index, 1)[0];
-
-res.status(200).json({
-    message: "Elder deleted successfully",
-    data: deletedElder
-  });
-
-})
+    res.status(200).json({
+      message: "Elder deleted successfully",
+      data: elder,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to delete elder",
+      error: error.message,
+    });
+  }
+});
 
 module.exports = app;
