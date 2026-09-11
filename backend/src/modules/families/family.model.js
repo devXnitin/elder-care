@@ -1,5 +1,4 @@
-const mongoose = require("mongoose");
-
+import mongoose from "mongoose"
 const familySchema = new mongoose.Schema(
   {
     name: {
@@ -13,7 +12,7 @@ const familySchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
-
+    
     status: {
       type: String,
       enum: ["ACTIVE", "INACTIVE"],
@@ -27,4 +26,4 @@ const familySchema = new mongoose.Schema(
 
 const Family = mongoose.model("Family", familySchema);
 
-module.exports = Family;
+export default Family

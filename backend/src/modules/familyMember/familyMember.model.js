@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const familyMemberSchema = new mongoose.Schema(
   {
@@ -44,4 +44,5 @@ const familyMemberSchema = new mongoose.Schema(
 
 const FamilyMember = mongoose.model("FamilyMember",familyMemberSchema);
 
-module.exports = FamilyMember;
+
+export default FamilyMember

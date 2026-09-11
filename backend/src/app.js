@@ -1,5 +1,8 @@
-const express = require("express");
-const Elder = require("./modules/elders/elder.model")
+import 'dotenv/config';
+import express from "express"
+import Elder from "./modules/elders/elder.model.js"
+import Family from "./modules/families/family.model.js";
+
 const app = express();
 
 app.use(express.json());
@@ -9,27 +12,27 @@ app.get("/", (req, res) => {
   res.send("Elder Care Backend is running!");
 });
 
+
 // Create Elder
 app.post("/api/elders", async (req, res) => {
   try {
     const newElder = await Elder.create({
+      family: req.body.family, // ◄── Pass the Family ObjectId from request body
       name: req.body.name,
-      age: req.body.age
-    })
+      age: req.body.age,
+    });
+
     res.status(201).json({
-      message: "elder create sucessfully",
-      data: newElder
-    })
-
-
+      message: "Elder created successfully",
+      data: newElder,
+    });
   } catch (error) {
     res.status(500).json({
-      message: "failed to create elder",
-      error: error.message
-    })
+      message: "Failed to create elder",
+      error: error.message,
+    });
   }
-
-})
+});
 
 // Get All Elders
 app.get("/api/elders", async (req, res) => {
@@ -51,7 +54,7 @@ app.get("/api/elders", async (req, res) => {
 // Get One Elder
 app.get("/api/elders/:id", async (req, res) => {
   try {
-    const elder = await Elder.findById(req.params.id);
+    const elder = await Elder.findById(req.params.id).populate("family");// Chain .populate("family") to expand the referenced document
 
     if (!elder) {
       return res.status(404).json({
@@ -120,4 +123,4 @@ app.delete("/api/elders/:id", async (req, res) => {
   }
 });
 
-module.exports = app;
+export default app

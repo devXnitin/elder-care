@@ -1,7 +1,12 @@
-const mongoose = require("mongoose");
-
+import mongoose from "mongoose"
 const elderSchema = new mongoose.Schema(
   {
+    family: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Family",
+      required: true,
+    },
+
     name: {
       type: String,
       required: true,
@@ -21,4 +26,5 @@ const elderSchema = new mongoose.Schema(
 
 const Elder = mongoose.model("Elder", elderSchema);
 
-module.exports = Elder;
+
+export default Elder;
