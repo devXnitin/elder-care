@@ -1,7 +1,6 @@
-import Elder from "./elder.model.js"
-// @desc    Create a new Elder
-// @route   POST /api/elders
-exports.createElder = async (req, res) => {
+import Elder from "./elder.model.js";
+// Create Elder
+const createElder = async (req, res) => {
   try {
     const newElder = await Elder.create({
       family: req.body.family,
@@ -21,9 +20,8 @@ exports.createElder = async (req, res) => {
   }
 };
 
-// @desc    Get all Elders
-// @route   GET /api/elders
-exports.getAllElders = async (req, res) => {
+// Get all Elders
+const getAllElders = async (req, res) => {
   try {
     const elders = await Elder.find().populate("family");
 
@@ -39,9 +37,8 @@ exports.getAllElders = async (req, res) => {
   }
 };
 
-// @desc    Get single Elder by ID
-// @route   GET /api/elders/:id
-exports.getElderById = async (req, res) => {
+// Get Elder by ID
+const getElderById = async (req, res) => {
   try {
     const elder = await Elder.findById(req.params.id).populate("family");
 
@@ -63,9 +60,8 @@ exports.getElderById = async (req, res) => {
   }
 };
 
-// @desc    Update an Elder
-// @route   PATCH /api/elders/:id
-exports.updateElder = async (req, res) => {
+// Update Elder
+const updateElder = async (req, res) => {
   try {
     const elder = await Elder.findByIdAndUpdate(
       req.params.id,
@@ -94,9 +90,8 @@ exports.updateElder = async (req, res) => {
   }
 };
 
-// @desc    Delete an Elder
-// @route   DELETE /api/elders/:id
-exports.deleteElder = async (req, res) => {
+// Delete Elder
+const deleteElder = async (req, res) => {
   try {
     const elder = await Elder.findByIdAndDelete(req.params.id);
 
@@ -116,4 +111,13 @@ exports.deleteElder = async (req, res) => {
       error: error.message,
     });
   }
+};
+
+// Default export
+export default {
+  createElder,
+  getAllElders,
+  getElderById,
+  updateElder,
+  deleteElder,
 };

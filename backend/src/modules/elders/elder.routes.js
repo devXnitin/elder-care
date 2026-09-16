@@ -1,7 +1,8 @@
-import express from "express"
-import router from "express.Router"
-import  elderController from "./elder.controller.js"
-// Route definitions for /api/elders
+import express from "express";
+import elderController from "./elder.controller.js";
+
+const router = express.Router();
+
 router
   .route("/")
   .post(elderController.createElder)
@@ -13,4 +14,4 @@ router
   .patch(elderController.updateElder)
   .delete(elderController.deleteElder);
 
-module.exports = router;
+export default router;

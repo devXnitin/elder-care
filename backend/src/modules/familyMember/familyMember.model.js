@@ -1,4 +1,7 @@
 import mongoose from "mongoose";
+import family from "../families/family.model.js"
+import user from "../users/user.model.js"
+
 
 const familyMemberSchema = new mongoose.Schema(
   {

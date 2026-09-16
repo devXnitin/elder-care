@@ -1,4 +1,5 @@
 import mongoose from "mongoose"
+import Family from "../families/family.model.js";
 const elderSchema = new mongoose.Schema(
   {
     family: {
