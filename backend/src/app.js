@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from "express"
+import authRoutes from './modules/auth/auth.routes.js';
 import userRoutes from "./modules/users/user.routes.js"
 import elderRoutes from "./modules/elders/elder.routes.js"
 import familyRoutes from "./modules/families/family.routes.js"
@@ -16,6 +17,7 @@ app.get("/", (req, res) => {
 });
 
 // Feature Routes
+app.use("/api/auth", authRoutes);
 app.use("/api/elders", elderRoutes);
 app.use("/api/families", familyRoutes);
 app.use("/api/family-members", familyMemberRoutes);
