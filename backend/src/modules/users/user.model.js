@@ -54,6 +54,10 @@ userSchema.pre("save", async function () {
 
 // Instance method to check entered password against stored hash
 userSchema.methods.matchPassword = async function (enteredPassword) {
+    // Defensive guard: if password field was not selected in the query
+  if (!this.password) {
+    return false;
+  }
   return await bcrypt.compare(enteredPassword, this.password);
 };
 

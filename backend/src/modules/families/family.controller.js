@@ -9,7 +9,7 @@ const createFamily = async (req, res) => {
             createdBy: req.body.createdBy
         });
 
-        req.status(201).json({
+        res.status(201).json({
             message: "Family created successfully",
             data: newFamily,
         })

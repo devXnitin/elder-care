@@ -3,8 +3,8 @@ import Elder from "./elder.model.js";
 const createElder = async (req, res) => {
   try {
     const newElder = await Elder.create({
-      family: req.body.family,
       name: req.body.name,
+      family: req.body.family,
       age: req.body.age,
     });
 
