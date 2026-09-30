@@ -2,6 +2,7 @@ import FamilyMember from "./familyMember.model.js";
 
 // @desc    Add / Create a FamilyMember
 // @route   POST /api/family-members
+// @access  Private (PRIMARY_FAMILY, ADMIN)
 const createFamilyMember = async (req, res) => {
   try {
     const newMember = await FamilyMember.create({
@@ -9,7 +10,7 @@ const createFamilyMember = async (req, res) => {
       user: req.body.user,
       accessLevel: req.body.accessLevel || "MEMBER",
       status: req.body.status || "ACTIVE",
-      invitedBy: req.body.invitedBy,
+      invitedBy: req.user._id, // Automatically tracked from token
       joinedAt: req.body.joinedAt || new Date(),
     });
 
@@ -27,6 +28,7 @@ const createFamilyMember = async (req, res) => {
 
 // @desc    Get all FamilyMembers
 // @route   GET /api/family-members
+// @access  Private
 const getAllFamilyMembers = async (req, res) => {
   try {
     const members = await FamilyMember.find()
@@ -48,6 +50,7 @@ const getAllFamilyMembers = async (req, res) => {
 
 // @desc    Get single FamilyMember by ID
 // @route   GET /api/family-members/:id
+// @access  Private
 const getFamilyMemberById = async (req, res) => {
   try {
     const member = await FamilyMember.findById(req.params.id)
@@ -75,6 +78,7 @@ const getFamilyMemberById = async (req, res) => {
 
 // @desc    Get all members of a specific Family
 // @route   GET /api/family-members/family/:familyId
+// @access  Private
 const getMembersByFamily = async (req, res) => {
   try {
     const members = await FamilyMember.find({ family: req.params.familyId })
@@ -93,8 +97,9 @@ const getMembersByFamily = async (req, res) => {
   }
 };
 
-// @desc    Update a FamilyMember (access level / status)
+// @desc    Update a FamilyMember
 // @route   PATCH /api/family-members/:id
+// @access  Private (PRIMARY_FAMILY, ADMIN)
 const updateFamilyMember = async (req, res) => {
   try {
     const member = await FamilyMember.findByIdAndUpdate(
@@ -126,6 +131,7 @@ const updateFamilyMember = async (req, res) => {
 
 // @desc    Remove a FamilyMember
 // @route   DELETE /api/family-members/:id
+// @access  Private (PRIMARY_FAMILY, ADMIN)
 const deleteFamilyMember = async (req, res) => {
   try {
     const member = await FamilyMember.findByIdAndDelete(req.params.id);
@@ -147,4 +153,4 @@ const deleteFamilyMember = async (req, res) => {
     });
   }
 };
-export default {createFamilyMember ,getAllFamilyMembers ,getFamilyMemberById, getMembersByFamily, deleteFamilyMember,updateFamilyMember}
+export default { createFamilyMember, getAllFamilyMembers, getFamilyMemberById, getMembersByFamily, deleteFamilyMember, updateFamilyMember }

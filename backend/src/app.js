@@ -22,4 +22,4 @@ app.use("/api/elders", elderRoutes);
 app.use("/api/families", familyRoutes);
 app.use("/api/family-members", familyMemberRoutes);
 app.use("/api/users", userRoutes);
-export default app
+export default app  

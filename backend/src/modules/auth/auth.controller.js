@@ -62,9 +62,9 @@ const login = async (req, res) => {
       });
     }
 
-      // 2. Find user by email AND explicitly include the password hash
+    // 2. Find user by email AND explicitly include the password hash
     const user = await User.findOne({ email }).select("+password");
-    console.log(user)
+
 
     // 3. Check user existence and match password
     if (!user || !(await user.matchPassword(password))) {
@@ -94,4 +94,20 @@ const login = async (req, res) => {
     });
   }
 };
- export default {register , login}
+
+// @access  Private (Requires token)
+const getMe = async (req, res) => {
+  try {
+    // req.user was attached by the protect middleware
+    res.status(200).json({
+      message: "Current user profile fetched successfully",
+      data: req.user,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to fetch user profile",
+      error: error.message,
+    });
+  }
+};
+export default { register, login, getMe }
